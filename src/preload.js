@@ -3,7 +3,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('cuezkDesktop', {
-  version: '1.0.0',
+  version: '1.1.0',
   badge: (n) => ipcRenderer.send('cuezk:badge', Number(n) || 0),          // the unread count on the taskbar / dock
   retry: (backup) => ipcRenderer.send('cuezk:retry', !!backup),          // the offline page's buttons
   sources: () => ipcRenderer.invoke('cuezk:sources'),                     // the screen-sharing picker
